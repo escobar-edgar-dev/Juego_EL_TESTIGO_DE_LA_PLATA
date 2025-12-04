@@ -62,6 +62,17 @@ body::after {
     gap: 4rem;
 }
 
+/* En móviles, cambiamos a columna inmediatamente */
+@media (max-width: 900px) {
+    #menu-container {
+        flex-direction: column;
+        padding: 1rem;
+        gap: 1.5rem;
+        justify-content: flex-start;
+        padding-top: 2rem;
+    }
+}
+
 /* LOGO DEL JUEGO */
 #game-logo {
     width: 45%;
@@ -69,6 +80,20 @@ body::after {
     /* Animación de flotación pixelada */
     animation: floatPixel 3s steps(4) infinite alternate; 
     filter: drop-shadow(4px 4px 0px rgba(0, 225, 255, 0.4));
+}
+
+@media (max-width: 900px) {
+    #game-logo {
+        width: 62%;
+        max-width: 240px;
+    }
+}
+
+@media (max-width: 480px) {
+    #game-logo {
+        width: 65%;
+        max-width: 200px;
+    }
 }
 
 @keyframes floatPixel {
@@ -94,6 +119,27 @@ body::after {
     position: relative;
 }
 
+@media (max-width: 900px) {
+    #menu-buttons {
+        width: 90%;
+        max-width: 380px;
+        padding: 20px;
+        gap: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    #menu-buttons {
+        width: 92%;
+        max-width: 340px;
+        padding: 16px;
+        gap: 12px;
+        border-width: 3px;
+        box-shadow: 6px 6px 0px var(--retro-blue),
+                    inset 0 0 20px rgba(0, 225, 255, 0.1);
+    }
+}
+
 /* TÍTULO GENERADO POR CSS (Pseudo-elemento) */
 #menu-buttons::before {
     content: "MENU"; /* Cambié el texto para que parezca consola */
@@ -106,6 +152,14 @@ body::after {
     border-bottom: 2px dashed var(--retro-green);
     padding-bottom: 10px;
     animation: blink 1s infinite;
+}
+
+@media (max-width: 480px) {
+    #menu-buttons::before {
+        font-size: 0.65rem;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+    }
 }
 
 @keyframes blink {
@@ -130,6 +184,21 @@ body::after {
     cursor: pointer;
     transition: none; /* En pixel art, los cambios son instantáneos */
     position: relative;
+}
+
+@media (max-width: 900px) {
+    .menu-btn {
+        font-size: 0.75rem;
+        padding: 14px 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .menu-btn {
+        font-size: 0.6rem;
+        padding: 12px 8px;
+        line-height: 1.4;
+    }
 }
 
 /* Icono selector al hacer hover (el clásico triangulo) */
@@ -217,37 +286,4 @@ body::after {
     }
 }
 
-/* RESPONSIVE */
-@media (max-width: 800px) {
-    #menu-container {
-        flex-direction: column;
-        /* Reducimos el hueco entre logo y botones en pantallas chicas */
-        gap: 20px; 
-        padding: 10px;
-    }
-    
-    #game-logo {
-        /* ANTES: width: 80%; -> Muy grande */
-        /* AHORA: width: 50%; -> Más pequeño y controlado */
-        width: 50%; 
-        
-        /* Agregamos un límite máximo en píxeles para que no explote en tablets */
-        max-width: 250px; 
-        
-        margin-bottom: 10px; /* Un poco de aire extra antes de los botones */
-    }
-
-    #menu-buttons {
-        width: 90%; /* Los botones sí los dejamos anchos para que sean fáciles de tocar */
-        max-width: 350px;
-    }
-}
-
-/* AJUSTE EXTRA PARA CELULARES MUY PEQUEÑOS */
-@media (max-width: 480px) {
-    #game-logo {
-        /* En móviles muy angostos, lo dejamos un pelín más ancho para que se lea */
-        width: 60%; 
-        max-width: 180px; /* Pero limitamos su tamaño real */
-    }
-}
+/* Las media queries ahora están integradas arriba cerca de cada componente */
