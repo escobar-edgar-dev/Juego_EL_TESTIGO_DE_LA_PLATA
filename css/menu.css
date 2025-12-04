@@ -32,7 +32,8 @@ body {
     font-family: 'Press Start 2P', cursive, monospace; /* Fuente Pixel */
     color: var(--retro-white);
     min-height: 100vh;
-    overflow: hidden; /* Evita barras de scroll por animaciones */
+    /* Permitimos scroll para que todo el contenido sea accesible en móviles */
+    overflow: auto;
 }
 
 /* --- EFECTO MONITOR CRT (SCANLINES) --- */
@@ -54,7 +55,8 @@ body::after {
 /* CONTENEDOR PRINCIPAL */
 #menu-container {
     width: 100vw;
-    height: 100vh;
+    /* Permitimos que el contenedor crezca si hace falta */
+    min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -67,7 +69,7 @@ body::after {
     #menu-container {
         flex-direction: column;
         padding: 1rem;
-        gap: 1.5rem;
+        gap: 1rem;
         justify-content: flex-start;
         padding-top: 2rem;
     }
@@ -124,7 +126,10 @@ body::after {
         width: 90%;
         max-width: 380px;
         padding: 20px;
-        gap: 16px;
+        gap: 14px;
+        /* Evitamos que el panel se haga más alto que la pantalla y ocultamos scroll interno */
+        max-height: calc(100vh - 280px);
+        overflow: auto;
     }
 }
 
@@ -132,11 +137,14 @@ body::after {
     #menu-buttons {
         width: 92%;
         max-width: 340px;
-        padding: 16px;
-        gap: 12px;
+        padding: 14px;
+        gap: 10px;
         border-width: 3px;
         box-shadow: 6px 6px 0px var(--retro-blue),
                     inset 0 0 20px rgba(0, 225, 255, 0.1);
+        /* Altura calculada para que quepa con el logo visible y panel navegable */
+        max-height: calc(100vh - 250px);
+        overflow: auto;
     }
 }
 
@@ -241,6 +249,19 @@ body::after {
     padding-top: 15px;
     font-size: 0.6rem;
     line-height: 1.8;
+}
+
+/* En móviles, aseguramos que el panel de preferencias no se corte */
+@media (max-width: 900px) {
+    #menu-settings {
+        font-size: 0.65rem;
+    }
+}
+
+@media (max-width: 480px) {
+    #menu-settings {
+        font-size: 0.6rem;
+    }
 }
 
 #menu-settings input[type="checkbox"] {
