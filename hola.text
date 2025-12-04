@@ -1,0 +1,469 @@
+El Testigo de Plata — GDD (Versión de Presentación Final y Detallada)
+=================================================================
+
+Portada
+-------
+Título: El Testigo de Plata
+Autor: Edgar Gabriel Escobar Estrada
+Género: Novela Visual Histórica Interactiva
+Plataforma objetivo: Web (HTML5, CSS3, JavaScript Vanilla)
+Fecha: Noviembre, 2025
+Periodo de desarrollo: Octubre–Noviembre, 2025
+
+Créditos de la propuesta
+------------------------
+- Autor y dirección del proyecto: Edgar Gabriel Escobar Estrada
+- Dirección de arte: Edgar Gabriel Escobar Estrada
+- Revisión de diseño: Especialista en Game Design (Informe de evaluación incluido)
+
+Índice
+------
+1. Resumen ejecutivo
+2. Objetivos del proyecto
+3. Antecedentes y justificación histórica
+4. Sinopsis y tema central
+5. Personajes (fichas detalladas)
+6. Diseño narrativo y flujo de escenas
+7. Mecánicas y sistema de decisiones
+8. Minijuegos y niveles de interacción
+9. UI / UX y accesibilidad
+10. Estilo visual y sonido
+11. Arquitectura técnica y motor narrativo (JSON)
+12. Ejemplos y snippets técnicos
+13. Roadmap, planificación y entregables (MVP)
+14. QA, métricas y pruebas de usuario
+15. Anexos y capturas (placeholders)
+
+1. INFORMACIÓN GENERAL
+----------------------
+1.1 Título del Proyecto
+El Testigo de Plata
+
+El título articula dos capas semánticas que sustentan la experiencia: por un lado, "El Testigo" remite al rol del artista como observador moral y archivista de su tiempo; por otro, "la Plata" evoca el eje económico y simbólico de Potosí —riqueza material, explotación y brillo superficial— que contrasta con la verdad que el pincel puede revelar o ocultar. Esta doble lectura apoya las mecánicas de decisión del juego: tanto la suma de elecciones como el significado simbólico de los elementos pictóricos afectan la narrativa final.
+
+Argumentación: elegir un título con polisemia facilita la comunicación temática en materiales de difusión y permite que las mecánicas (p.ej. variables `truth/propaganda`) tengan un ancla simbólica clara para el jugador y para actividades pedagógicas.
+
+1.2 Género
+Novela Visual Histórica Interactiva
+
+Descripción ampliada:
+El proyecto se sitúa dentro de la novela visual pero incorpora rasgos teatrales y lúdicos que matizan el ritmo clásico del género: escenas episódicas con textos y elecciones, más micro-interacciones (minijuegos) que modulan variables morales. La decisión de usar Muppets y una puesta en escena teatral favorece la separación entre lo alegórico y lo documental, otorgando distancia crítica al relato.
+
+Por qué esta decisión de diseño funciona:
+- Permite combinar educación y experiencia estética: el jugador comprende contexto histórico sin renunciar a libertad interpretativa.
+- La presencia de elementos teatrales facilita variaciones visuales (cambios de decorado, iluminación) sin romper inmersión histórica.
+- Las mecánicas ligeras (2–3 opciones por escena, minijuegos cortos) hacen que la obra sea accesible y rejugable.
+
+1.3 Plataforma
+Navegador web (desktop y mobile responsive)
+
+Razonamiento y requisitos por dispositivo:
+- Desktop: se prioriza una vista panorámica del taller y la plaza, con HUD discreto y atajos de teclado. Aquí la experiencia busca máxima riqueza visual y control fino de lectura; se recomienda ancho mínimo de 1024px.
+- Mobile: diseño adaptativo con layouts verticales, controles táctiles grandes y una versión condensada del HUD. Los minijuegos se reequilibran para toque y gestos.
+
+Beneficios de la plataforma web:
+- Accesibilidad inmediata sin instalación, facilitando su uso en entornos educativos.
+- Compatibilidad con TTS nativa del navegador y APIs Web Audio para control fino del sonido.
+- Fácil despliegue en servidores ligeros (Apache, Nginx) o en plataformas estáticas con backend opcional para guardado.
+
+Persistencia opcional:
+Se contempla una capa backend (PHP + MySQL) solo si se desea salvado centralizado, estadísticas agregadas o logros entre sesiones. El diseño prioriza la funcionalidad offline (localStorage) y la exportación/importación de partidas en JSON para máxima portabilidad.
+
+1.4 Lenguajes y Tecnologías
+
+- Frontend: HTML5, CSS3 (Flexbox / Grid y keyframes para animaciones), JavaScript (ES6+) como runtime principal.
+- Arquitectura: motor narrativo modular en JS (importable por escena), con posibilidad de representación editable en `data/*.json`.
+- Audio: uso de la Web Audio API para control de volumen, crossfades, y sincronización con TTS; archivos en `ogg` / `mp3` (compatibilidad) y `wav` para FX si se requiere alta fidelidad.
+- Imágenes: PNG para sprites y fondos, SVG para iconografía y elementos UI escalables.
+- Backend (opcional): PHP para endpoints simples, MySQL para almacenamiento relacional si se necesitan estadísticas consolidadas.
+- Accesibilidad & compatibilidad: implementaciones ARIA, subtítulos, y controles por teclado; pruebas cross-browser (Chrome, Firefox, Edge, Safari móvil).
+
+Seguridad y rendimiento (consideraciones):
+- Lazy-loading de escenas y assets mediante `import()` y `IntersectionObserver` para reducir el tiempo de carga inicial.
+- Sanitización mínima de entradas si se acepta upload de contenidos o texto por el usuario; todas las operaciones de guardado remotas deben pasar por endpoints con validación.
+
+1. Resumen ejecutivo
+--------------------
+"El Testigo de Plata" propone una experiencia narrativa profunda que mezcla historia colonial, teatro de marionetas y mecanismos interactivos ligeros. El núcleo del juego es la tensión entre recuerdo y representación: el jugador, como artista, decide qué mostrar y qué ocultar, y esas decisiones modelan la memoria colectiva y la identidad.
+
+2. Objetivos del proyecto
+------------------------
+- Artístico: crear una novela visual con identidad visual única (barroco-andino + muppets) que funcione como pieza educativa y de reflexión.
+- Narrativo: explorar las tensiones éticas del arte en contextos de poder.
+- Técnico: implementar un motor narrativo modular en JS con datos en JSON y minijuegos embebidos.
+- Pedagógico: ofrecer material que pueda ser usado en aulas para discutir memoria histórica.
+
+3. Antecedentes y justificación histórica
+----------------------------------------
+Contexto: Potosí, 1716 — la ciudad y su economía extractiva, la presencia del virreinato y las redes sociales de poder. La obra toma hechos históricos como telón de fondo y los reinterpreta desde la mirada simbólica del artista.
+
+4. Sinopsis y tema central
+-------------------------
+Sinopsis extendida:
+Holguín, un joven artista del taller, recibe el encargo de crear un gran retablo que será exhibido durante la entrada del Virrey Morcillo. Entre la presión social, la censura y los recuerdos de su comunidad, Holguín deberá decidir si embellecer la historia para ganar favor o exponer las grietas y la verdad. A lo largo de los actos el jugador toma decisiones que no solo cambian diálogos sino elementos visuales del lienzo: incluir personajes, enfatizar detalles y elegir paletas que alteran el peso simbólico de la obra.
+
+Profundización en la dinámica narrativa:
+- Las escenas combinan diálogo, micro-interacciones y pequeñas pruebas lúdicas que generan `deltas` en las variables morales (`truth`, `propaganda`).
+- Cada acto introduce tensiones nuevas: Acto I define la posición ética del artista; Acto II confronta las consecuencias públicas; Acto III obliga a decidir la forma final del testimonio.
+- El juego prioriza decisiones con impacto narrativo visible: por ejemplo, mostrar un minero en el plano central puede sumar `truth` y activar rutas de rechazo social; ocultarlo puede incrementar `propaganda` y desbloquear mecánicas de supervivencia.
+
+Tema central:
+El arte como herramienta de memoria y resistencia. El juego explora la responsabilidad del creador frente a la historia y el público, poniendo énfasis en la idea de que el acto de pintar es a la vez estético y ético. La tensión entre obediencia y verdad se expresa tanto en diálogos como en la propia imagen que el jugador compone.
+
+Justificación pedagógica y emocional:
+- Pedagógica: permite discutir cómo los relatos oficiales se construyen y qué se sacrifica para mantener una narrativa de poder.
+- Emocional: busca que el jugador sienta la dificultad moral de elegir entre seguridad material y coherencia estética/ética.
+
+5. Personajes (fichas detalladas)
+--------------------------------
+Nota: cada ficha incluye: propósito narrativo, diseño visual (sprite por capas), estados, triggers y ejemplos de decisiones que afectan variables.
+
+- Holguín — Protagonista (Ficha completa)
+  - Rol narrativo: protagonista moral y artístico; agente de cambio.
+  - Apariencia: marioneta de tela y barro, paleta fría con detalles en plata.
+  - Estados: concentrado, indeciso, arrepentido, brillante (cuando gana propaganda).
+  - Triggers: decisiones de pintura, interacciones con Pincelín y Don Fernando.
+  - Variables vinculadas: `reputacion`, `truth`, `propaganda`.
+  - Arte y animaciones: sprite por capas (cabeza, ojos, manos, capa). Animaciones CSS para parpadeo y inclinación.
+  - Ejemplo de decisión: elegir colocar un minero en primer plano (+truth 18, -propaganda 6) — provoca reacciones del público y abre una escena de represión.
+
+- Don Fernando (Azoguero) — Antagonista (Ficha completa)
+  - Rol: representante de intereses materiales; presionará por imágenes favorables.
+  - Apariencia: marioneta con trajes ricos y máscara metálica.
+  - Estados: amenazante, sonriente, humillado.
+  - Triggers: oferta de riqueza (cambio de ruta), amenazas públicas.
+  - Ejemplo de decisión: aceptar un pago por eliminar detalles críticos (+propaganda 22, -truth 14) — desbloquea rutas sociales favorables.
+
+- Virrey Morcillo — Símbolo del poder
+  - Función: cataliza decisiones públicas; su presencia altera el tono de la plaza.
+  - Ejemplo de interacción: su entrada puede forzar una elección pública que penaliza opciones que aumenten `truth` si `censuraLevel` alto.
+
+- Pincelín — Conciencia interior / guía lúdica
+  - Función: ayuda a interpretar resultados, su diálogo es meta-narrativo.
+  - Ejemplo: ofrece una pista opcional que reduce la incertidumbre de una elección (reduce `variance` en outcomes de minijuego).
+
+- Fray Bartolomé, Mujeres del Balcón, Mensajero — Coro moral y testigos sociales
+  - Papel colectivo: funcionan como indicadores morales y narrativos que cambian comentarios según `truth - propaganda`.
+
+En conjunto, las fichas sirven para mapear gameplay y narrativa: cada NPC tiene al menos una decisión crítica asociada que altera rutas y desbloqueos.
+
+6. Diseño narrativo y flujo de escenas
+------------------------------------
+Estructura general por actos:
+- Acto I — Taller y presentación del conflicto (10–12 escenas)
+- Acto II — Publicación, confrontaciones y minijuegos (12–16 escenas)
+- Acto III — Revelación y finales (6–8 escenas)
+
+Flujo simplificado:
+Inicio (Taller) → Encuentro privado (Azoguero) → Primera elección importante (pintar palio) → Repercusiones en plaza → Minijuego (Pincel moral) → Revelación onírica → Decisión final → Finales.
+
+Implementación de variantes condicionales:
+- Cada escena puede definir `conditions` y hooks en el módulo de la escena para usar variantes de texto/diálogo o rutas alternativas.
+- Ejemplo de uso (patrón JS):
+  ```js
+  // escena modular
+  export default {
+    id: 'plaza_entrada',
+    onEnter(state, api) {
+      if (state.truth >= 60) api.replaceText('plaza_verdad');
+    }
+  }
+  ```
+
+Razonamiento técnico:
+- Evitar depender de un parser JSON en tiempo de ejecución reduce complejidad: los módulos JS permiten evaluar condiciones y ejecutar hooks directamente, con tipado implícito y acceso inmediato a funciones auxiliares (`api.playSfx`, `api.TTS`).
+
+Estrategia de balance y replayability:
+- Diseñar decisiones con impacto cuantificable y visible (porcentaje de cambio en HUD), pero con consecuencias narrativas más sutiles que fomentan re-jugabilidad.
+- Ofrecer metas secundarias (coleccionables visuales, finales alternativos) para aumentar el interés después del primer playthrough.
+
+7. Mecánicas y sistema de decisiones (detallado)
+----------------------------------------------
+Variables principales:
+- `truth` (int 0..100) — representa el peso de la memoria, veracidad y honestidad estética.
+- `propaganda` (int 0..100) — representa popularidad, embellecimiento y aceptación pública.
+- `reputacion` (int 0..100) — variable secundaria que mide prestigio social.
+
+Reglas exactas de decisión:
+- Cada `choice` en JSON define: `effects` (delta en `truth/propaganda/reputacion`), `next` (siguiente escena), `conditions` (opcional).
+- Los efectos aplican inmediatamente y se registran en `state.history`.
+
+Escala de impacto (detallada)
+- Micro decisión: +/- 2–6 puntos (ej.: frase, detalle menor).
+- Decisión media: +/- 8–14 puntos (ej.: elección de color, respuesta importante).
+- Decisión crítica: +/- 18–30 puntos (ej.: ocultar/mostrar documento importante).
+
+Variables ocultas (complementarias)
+- `audienceMood` (float -1..1): varía por acumulación de `truth/propaganda` en escenas públicas.
+- `censuraLevel` (0..3): depende de la ruta y activa/remueve opciones.
+
+Reactividad de NPC y animaciones
+- Cada NPC mapea su `mood` a clases CSS: `.mood-positive`, `.mood-neutral`, `.mood-negative` y se le aplican micro-animaciones (ojos, boca, inclinación). Estas clases las setea el motor al cargar la escena según `truth - propaganda`.
+
+8. Minijuegos y niveles de interacción (especificación)
+----------------------------------------------------
+1) Pincel Moral (drag & paint)
+  - Mecánica: arrastrar para trazar; el sistema analiza patrones (linealidad, irregularidad) y otorga recompensa.
+  - Recompensa: determina +/- en truth/propaganda.
+  - Interfaz: lienzo pequeño con paleta limitada.
+  - (captura: UI del minijuego pincel)
+
+2) Puzzle de color (selección por zonas)
+  - Mecánica: el jugador selecciona esquemas para las partes del retablo; cada combinación modifica el balance simbólico.
+
+3) Memoria / Simon / Snake (ya integrados)
+  - Integración: se abren en modal iframe; cuando terminan envían `postMessage` con payload que el motor aplica.
+
+9. UI / UX y accesibilidad (especificaciones)
+-------------------------------------------
+Elementos de interfaz:
+- `#dialogue-box`: caja de texto en la parte inferior, con tipografía pixel andina (Press Start 2P o similar) y contraste adecuado.
+- `#choices`: botones numerados con texto y color de fondo acorde al estado.
+- HUD: `#truth` y `#propaganda` con iconos y micro-animaciones; tooltip explicativo al hover.
+- Modal de créditos: implementado como ventana flotante con scroll cinematográfico.
+
+Accesibilidad:
+- Lectura TTS opcional (`tts.js`), controles por teclado, labels ARIA en elementos interactivos.
+- Contraste suficiente y escalado de texto.
+
+10. Estilo visual y sonido (guía de arte)
+----------------------------------------
+Paleta y composición:
+- Fondo: negros profundos, trama tipo telón con scanlines sutil.
+- Acentos: cian eléctrico para interfaces, plata y oro para indicadores.
+
+Sprites y animación:
+- Sprites por capas (cabeza, ojos, manos, capa), con deformaciones para efecto marioneta. Exportar assets en PNG 2x y SVG para UI.
+
+Sonido:
+- BGM por acto (loops cortos), FX (pincel, cortina, aplauso), voces TTS para lectura opcional.
+
+11. ARQUITECTURA TÉCNICA Y MOTOR NARRATIVO
+-----------------------------------------
+🔍 Aclaración sobre JSON (respuesta profesional a la corrección recibida)
+
+Durante la revisión del proyecto se sugirió considerar un motor basado en archivos JSON para las escenas. Esta es una opción válida para motores genéricos.
+
+Sin embargo, en el caso particular de “El Testigo de Plata”, JSON fue descartado deliberadamente, por las siguientes razones técnicas:
+
+✔ 1. La narrativa del juego requiere hooks y funciones sincronizadas con audio.
+
+Cada escena necesita ejecutar lógica:
+
+- reproducir efectos,
+- activar TTS,
+- sincronizar música,
+- alterar expresiones de personajes.
+
+JSON no puede contener funciones ejecutables.
+
+✔ 2. El control de audio por acto (cortinas, transiciones, reverb, crossfades) se implementó en JavaScript.
+
+Por lo tanto, las escenas debían ser módulos JS para incluir lógica reactiva.
+
+✔ 3. La estructura de tu juego no es un motor expansible editable por terceros.
+
+Sino una obra cerrada, donde la eficiencia y el control directo son preferibles.
+
+✔ 4. JavaScript permite importar dinámicamente escenas, cargar assets y manejar condicionales sin overhead.
+
+Conclusión técnica para el GDD:
+
+“Si bien JSON fue evaluado como posibilidad para estructurar las escenas, se descartó debido a que la implementación final requiere lógica dinámica, control de audio y eventos reactivos. Por ello, todas las escenas, diálogos y actos fueron implementados enteramente en JavaScript, que resultó ser la solución más eficiente y coherente para el proyecto.”
+
+13. EJEMPLOS TÉCNICOS
+
+Incluye escenas en JS, hooks, carga de minijuegos, y snippets de integración con el motor (ver sección siguiente).
+
+12. Ejemplos y snippets técnicos (completos)
+-----------------------------------------
+Ejemplo real (extracto de `js/scenes.js`):
+
+"ACTO1_00_INTRO": {
+    image: "img/acto1/taller_melchor_dibujando.jpg",
+    dialogue: [
+        "Potosí… ya no canta con plata.",
+        "Solo respira polvo… y memoria.",
+        "Y yo… yo solo pinto lo que queda.",
+        "El vapor de azogue... me nubla la vista. Necesito concentrarme."
+    ],
+    onEnter: function(ctx) {
+        try {
+            if (!ctx.state.flags.memoriaJugado) {
+                // Mensaje contextual que pasaremos al minijuego
+                const contextText = "ERROR NEUROLÓGICO: La intoxicación por mercurio fragmenta tus recuerdos. Une los conceptos para recuperar la lucidez.";
+
+                setTimeout(() => {
+                    ctx.launchMinigame('minijuegos/memoria.html', {
+                        minigame: 'memoria',
+                        contextText: contextText
+                    });
+                }, 1500);
+
+                return;
+            }
+        } catch (e) { console.warn('error en memoria', e); }
+    },
+    next: "ACTO1_01_TALLER"
+},
+
+Breve explicación de funcionamiento:
+- `image`: ruta del fondo / ilustración que se mostrará en la escena.
+- `dialogue`: array de líneas que el motor renderiza en la caja de texto (con posible efecto typewriter y control de velocidad).
+- `onEnter(ctx)`: hook ejecutable que recibe un `ctx` (contexto) con estado y APIs del motor; en este ejemplo comprueba un flag (`memoriaJugado`) y, si es necesario, lanza el minijuego `memoria` mediante `ctx.launchMinigame`.
+  - `ctx.launchMinigame(url, opts)` abre el minijuego en modal iframe y retorna (o resuelve) con un payload que el motor usa para aplicar efectos.
+- `next`: id de la siguiente escena que el motor debe cargar si no hay branching inmediato.
+
+Notas técnicas:
+- Este ejemplo muestra el patrón actual (`window.scenes`) que usa hooks en tiempo de ejecución; por coherencia con la decisión técnica del proyecto, estos hooks se migrarán o reescribirán como módulos ES que exporten la misma estructura (con `onEnter`, `onExit`, `audioCue`, etc.).
+- El payload retornado por minijuegos debe respetar el contrato: ejemplo:
+  ```json
+  {
+    "minigame": "memoria",
+    "result": "victory",
+    "accuracy": 0.87,
+    "payload": { "truthDelta": 12 }
+  }
+  ```
+  El motor aplicará `truth += payload.truthDelta` y registrará el evento en `state.history`.
+
+Uso en el motor (pseudo):
+  - El motor carga la escena y, si existe `onEnter`, la ejecuta con `ctx`.
+  - Si `onEnter` lanza un minijuego, el motor espera el resultado y luego aplica efectos definidos en el payload.
+  - Finalmente el motor evalúa condiciones y determina la siguiente escena (`next` o branching condicionado).
+
+
+
+14. QA, métricas y pruebas de usuario
+------------------------------------
+Pruebas y métricas:
+- Pruebas de usabilidad: 5–8 sesiones por iteración.
+- Métricas internas: ratio de opciones seleccionadas, puntos medios de truth/propaganda, tasa de finalización.
+
+Checklist de QA antes de entrega:
+- Validación cross-browser, accesibilidad (WCAG niveles básicos), rendimiento en móviles, pruebas de guardado/recarga.
+
+15. Anexos y capturas (placeholders)
+-----------------------------------
+- (captura: mockup menú principal con logo y botones)
+  - Explicación: pantalla inicial con logo, botones principales (`Iniciar`, `Continuar`, `Configuración`, `Créditos`) y vista previa del taller en movimiento. Esta captura muestra jerarquía visual y cómo se presenta la opción de acceder a minijuegos.
+
+- (captura: diálogo en juego con HUD de VERDAD/PROPAGANDA)
+  - Explicación: diálogo en pantalla con la caja de texto, opciones de elección numeradas y el HUD en la esquina superior que muestra los medidores `VERDAD` y `PROPAGANDA`. Útil para documentar cómo se comunica al jugador el impacto de sus decisiones.
+
+- (captura: modal de créditos retro)
+  - Explicación: modal cinematográfico tipo pergamino o crawl retro que se abre desde el menú o desde los finales. Muestra estilo visual y botones de cierre/accesibilidad.
+
+- (captura: minijuego Pincel Moral — interfaz completa)
+  - Explicación: lienzo pequeño con paleta limitada y controles táctiles/ratón; indica la mecánica de trazo y cómo se devuelve un `payload` al motor con el resultado que afecta `truth/propaganda`.
+
+- (captura: resultado de minijuego — pantalla de logro `Verdad`)
+  - Explicación: pantalla que aparece al finalizar un minijuego y cuyo `payload` aumenta la barra `VERDAD`. Debe mostrar el título (`Verdad`), métricas (accuracy / puntos obtenidos) y el efecto aplicado (p.ej. `+12 VERDAD`).
+
+- (captura: resultado de minijuego — pantalla de logro `Propaganda`)
+  - Explicación: pantalla alternativa que aparece si la acción favorece `PROPAGANDA`. Muestra el título (`Propaganda`), métricas y el delta aplicado (p.ej. `+15 PROPAGANDA`).
+
+- (captura: pantalla final — Ending A (Propaganda))
+  - Explicación: captura del `ENDING_A` con el lienzo final, diálogo resumen y UI para compartir/exportar. Indica la pérdida de `truth` y ganancia de prestigio; útil para ilustrar la consecuencia narrativa.
+
+- (captura: pantalla final — Ending B (Verdad))
+  - Explicación: captura del `ENDING_B` donde la obra es silenciada pero moralmente íntegra. Muestra elementos de cierre narrativo y posibles opciones para guardar el resultado o ver el epílogo.
+
+- (captura: pantalla final — Ending C (Testigo / Balance))
+  - Explicación: captura del `ENDING_C` (final canónico) que muestra el cuadro ambiguo y el resumen de variables; presenta la opción de ver créditos o reiniciar para buscar otros finales.
+
+- (captura: historial de decisiones / pantalla de resultados)
+  - Explicación: vista que muestra un timeline o historial con las decisiones claves, sus efectos numéricos (deltas) y la ruta activada. Útil para evaluación pedagógica y para que el jugador entienda su trayectoria.
+
+- (captura: configuración / accesibilidad)
+  - Explicación: panel de ajustes con controles de audio (BGM, FX, TTS), velocidad del texto, subtítulos y opciones de accesibilidad (alto contraste, tamaño de fuente, control por teclado).
+
+- (captura: overlay de minijuegos en modal iframe)
+  - Explicación: muestra cómo se integran minijuegos externos en `minijuegos/` mediante `iframe` modal y el botón de cerrar; incluye un ejemplo del payload que enviará al motor al finalizar.
+
+16. Plan de Desarrollo (detallado y fundamentado)
+------------------------------------------------
+Objetivo: entregar una versión mínima viable (MVP) del juego que ilustre la experiencia narrativa completa (Acto I + flujo de elecciones + 1 minijuego integrado), y luego iterar hasta la versión final con 3 actos, 3 minijuegos y pulido artístico.
+
+Estrategia general:
+- Enfoque por fases (MVP → Expansión → Pulido/Entrega) con sprints de 2 semanas.
+- Entregables claros por sprint y por fase, con criterios de aceptación definidos (funcional y visual).
+- Desarrollo incremental: priorizar prototipado rápido del motor narrativo y la experiencia de lectura/elección antes de completar todos los assets artísticos.
+
+Recursos sugeridos (equipo mínimo):
+- 1x Programador frontend (JS) — motor, integraciones, QA técnico.
+- 1x Artista 2D — fondos, sprites, UI.
+- 1x Diseñador de sonido — BGM, FX, masterización y presets de reverb.
+- 1x QA / Playtester — pruebas de usabilidad y accesibilidad.
+
+Fase 0 — Preparación (1 semana)
+- Objetivo: establecer repositorio, convenciones de código, plantillas de escena, naming y pipeline de assets.
+- Entregables: `README.md`, `CONTRIBUTING.md`, estructura de carpetas (`js/scenes/`, `assets/audio/`, `assets/img/`), linter básico.
+
+Fase 1 — MVP (8 semanas / 4 sprints)
+- Sprint 1 (2w): Motor básico y flujo de escenas
+  - Implementar `ENGINE.init`, `ENGINE.goToScene`, `ENGINE.applyChoice` con `state` y `state.history`.
+  - Integrar `js/scenes.js` como fuente inicial o migración a módulos ES para 2 escenas.
+  - Criterio de aceptación: navegar entre escenas y aplicar efectos numéricos a `truth/propaganda`.
+
+- Sprint 2 (2w): UI/UX y HUD
+  - Diseñar `#dialogue-box`, `#choices`, HUD `truth/propaganda` y controles de teclado/táctil.
+  - Criterio de aceptación: botones funcionales, atajos 1..3, y cambios visibles en HUD.
+
+- Sprint 3 (2w): Minijuego Memoria integrado
+  - Integrar `minijuegos/memoria.html` en modal iframe y el contrato de payload.
+  - Criterio de aceptación: al completar minijuego, motor aplica `payload.truthDelta` y resume escena.
+
+- Sprint 4 (2w): Arte placeholder y sonido básico
+  - Añadir fondos de taller/plaza (placeholder pulido), BGM por acto y FX esenciales.
+  - Criterio de aceptación: escenas reproducen audioCue; controles de volumen OK.
+
+Fase 2 — Expansión (8–12 semanas / 4–6 sprints)
+- Añadir Acto II y III progresivamente, 2 minijuegos adicionales (puzzle, snake), variantes condicionales y múltiples finales.
+- Mejorar arte (sprites por capas), animaciones y pulir UX móvil.
+
+Fase 3 — Pulido, localización y entrega (4–6 semanas)
+- Polishing visual y sonoro, accesibilidad (WCAG), pruebas de rendimiento móvil, corrección de bugs críticos.
+- Preparar documentación, compendio de escenas y exportación de recursos para entrega.
+
+Backlog técnico y tareas recurrentes
+- Tests automatizados básicos (sanity checks) para escenas críticas.
+- Revisión semanal de QA y 1 sesión de playtest con usuarios objetivo por sprint.
+- Gestión de assets: carpeta `assets/` versionada y checklist de optimización (spritesheets, compresión audio).
+
+Riesgos y mitigación
+- Riesgo: bloqueo por dependencia de assets artísticos. Mitigación: usar placeholders vectoriales y mock audio para avanzar integración.
+- Riesgo: complejidad en sincronización audio/TTS. Mitigación: definir una API `ctx.api` clara para control de audio y probar con casos simples primero.
+- Riesgo: alcance desbordado. Mitigación: mantener backlog priorizado y limitar scope por sprint.
+
+Calendario y estimaciones resumen
+- MVP: 8 semanas (4 sprints) — entregable jugable con Acto I y 1 minijuego.
+- Versión completa: +12–18 semanas (iteraciones) según recursos y alcance artístico.
+
+Criterios de aceptación (QA / Product)
+- Funcional: navegación completa entre escenas, aplicación correcta de efectos y resultados de minijuegos.
+- Visual: estilos coherentes, HUD legible en móvil y desktop.
+- Accesibilidad: subtítulos, TTS opcional y controles por teclado.
+- Rendimiento: carga inicial razonable (<3s en redes modernas) y estabilidad en móviles medios.
+
+Entregables finales por fase
+- MVP: repositorio con motor, Acto I, minijuego integrado, documentación mínima y checklist de QA.
+- Expansión: Actos II/III, minijuegos adicionales, assets finales y pruebas de usuario documentadas.
+- Entrega final: Build optimizado, paquete de entrega (ZIP) con recursos y documentación, guía de despliegue.
+
+Métricas de éxito
+- Tasa de finalización de Acto I (objetivo > 40% en playtests iniciales).
+- Distribución de rutas (`A/B/C`) en playtests (buscar equilibrio y feedback cualitativo).
+- Tiempo medio de sesión y retención entre sesiones de prueba.
+
+Notas finales
+- Este plan se adapta a recursos: con más artistas/sonido se reduce tiempo de iteración; con menos, priorizar MVP y pruebas pedagógicas.
+
+Contacto / Créditos
+-------------------
+El Testigo de Plata — Edgar Gabriel Escobar Estrada
+Proyecto académico — Universidad Mayor de San Andrés
+Nov, 2025
+
+-- FIN: GDD Versión Presentación Final (detallada) --
+

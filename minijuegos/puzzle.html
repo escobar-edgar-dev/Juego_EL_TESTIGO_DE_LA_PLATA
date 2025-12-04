@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juego 8-Puzzle</title>
+    <link rel="stylesheet" href="../css/puzzle.css">
+</head>
+<body>
+
+    <div class="game-container">
+        <h1>8-Puzzle</h1>
+
+        <div id="context-display" class="context-box">&gt; Composición del lienzo...</div>
+        
+        <div class="board" id="board">
+            <!-- Las fichas se generan con JS -->
+        </div>
+
+        <div class="controls">
+            <div class="stats">Movimientos: <span id="moves">0</span></div>
+            <div class="stats">Tiempo: <span id="puzzle-timer">40</span>s</div>
+            <button onclick="initGame()">Mezclar / Reiniciar</button>
+        </div>
+    </div>
+
+    <!-- Mensaje de victoria -->
+    <div id="win-message">
+        <h2>¡Ganaste! 🎉</h2>
+        <p>Has resuelto el puzzle.</p>
+        <br>
+        <button onclick="closeWinMessage()">Jugar de nuevo</button>
+    </div>
+
+    <!-- Mensaje de derrota por tiempo -->
+    <div id="lose-message" style="display:none;">
+        <h2>Se acabó el tiempo</h2>
+        <p>No alcanzaste a resolver el puzzle.</p>
+        <br>
+        <button onclick="closeLoseMessage()">Intentar de nuevo</button>
+    </div>
+
+    <script src="../js/puzzle.js"></script>
+</body>
+</html>

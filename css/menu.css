@@ -1,0 +1,253 @@
+/* ------------------------------
+   menu.css
+   Estilo RETRO ARCADE / PIXEL ART
+------------------------------ */
+
+/* Importamos la fuente Pixelada de Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+:root {
+    --retro-bg: #100b16;      /* Fondo muy oscuro */
+    --retro-green: #44ff59;   /* Verde fósforo clásico */
+    --retro-pink: #ff0055;    /* Acento de error/acción */
+    --retro-blue: #00e1ff;    /* Cian eléctrico */
+    --retro-white: #e0e0e0;
+    --scanline-color: rgba(0, 0, 0, 0.5);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--retro-bg);
+    /* Patrón de cuadrícula retro de fondo */
+    background-image: 
+        linear-gradient(rgba(68, 255, 89, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(68, 255, 89, 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+    
+    font-family: 'Press Start 2P', cursive, monospace; /* Fuente Pixel */
+    color: var(--retro-white);
+    min-height: 100vh;
+    overflow: hidden; /* Evita barras de scroll por animaciones */
+}
+
+/* --- EFECTO MONITOR CRT (SCANLINES) --- */
+body::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.15),
+        rgba(0, 0, 0, 0.15) 1px,
+        transparent 1px,
+        transparent 2px
+    );
+    pointer-events: none; /* Permite hacer clic a través del efecto */
+    z-index: 999;
+}
+
+/* CONTENEDOR PRINCIPAL */
+#menu-container {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    gap: 4rem;
+}
+
+/* LOGO DEL JUEGO */
+#game-logo {
+    width: 45%;
+    max-width: 500px;
+    /* Animación de flotación pixelada */
+    animation: floatPixel 3s steps(4) infinite alternate; 
+    filter: drop-shadow(4px 4px 0px rgba(0, 225, 255, 0.4));
+}
+
+@keyframes floatPixel {
+    0% { transform: translateY(0px); }
+    100% { transform: translateY(-10px); }
+}
+
+/* PANEL DE BOTONES */
+#menu-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    max-width: 400px;
+    padding: 24px;
+    
+    /* Estilo caja de diálogo RPG clásico */
+    background: #000;
+    border: 4px solid var(--retro-white);
+    box-shadow: 
+        8px 8px 0px var(--retro-blue),
+        inset 0 0 20px rgba(0, 225, 255, 0.1);
+    position: relative;
+}
+
+/* TÍTULO GENERADO POR CSS (Pseudo-elemento) */
+#menu-buttons::before {
+    content: "MENU"; /* Cambié el texto para que parezca consola */
+    display: block;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--retro-green);
+    margin-bottom: 20px;
+    text-shadow: 0 0 5px var(--retro-green);
+    border-bottom: 2px dashed var(--retro-green);
+    padding-bottom: 10px;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+/* LINEA DECORATIVA (Oculta en este estilo para limpieza) */
+#menu-buttons::after { display: none; }
+
+/* --- ESTILOS DE LOS BOTONES --- */
+.menu-btn {
+    width: 100%;
+    padding: 16px 10px;
+    background: transparent;
+    border: 2px solid transparent;
+    color: var(--retro-white);
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.85rem;
+    text-align: left;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: none; /* En pixel art, los cambios son instantáneos */
+    position: relative;
+}
+
+/* Icono selector al hacer hover (el clásico triangulo) */
+.menu-btn:hover, .menu-btn:focus {
+    background: var(--retro-green);
+    color: #000;
+    box-shadow: 4px 4px 0px #000;
+    transform: translate(-2px, -2px);
+    outline: none;
+}
+
+/* Para simular la flecha de selección "▸" si el HTML no la tuviera,
+   pero tu HTML ya tiene el caracter en el texto. 
+   Vamos a hacer que parpadee al hacer hover */
+.menu-btn:hover::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; width: 100%; height: 100%;
+    border: 2px dashed #000;
+    pointer-events: none;
+}
+
+/* BOTÓN DESHABILITADO */
+.disabled, .menu-btn[disabled] {
+    color: #555;
+    cursor: not-allowed;
+    text-decoration: line-through;
+}
+.disabled:hover {
+    background: transparent;
+    color: #555;
+    box-shadow: none;
+    transform: none;
+}
+
+/* --- PANEL DE PREFERENCIAS (Oculto) --- */
+#menu-settings {
+    border-top: 2px solid var(--retro-white);
+    margin-top: 20px;
+    padding-top: 15px;
+    font-size: 0.6rem;
+    line-height: 1.8;
+}
+
+#menu-settings input[type="checkbox"] {
+    accent-color: var(--retro-green);
+    cursor: pointer;
+}
+
+#menu-settings input[type="range"] {
+    accent-color: var(--retro-green);
+}
+
+#menu-settings button {
+    margin-top: 10px;
+    font-size: 0.6rem;
+    border: 2px solid var(--retro-white);
+    padding: 8px;
+    background: #222;
+    color: #fff;
+}
+
+#menu-settings button:hover {
+    background: var(--retro-blue);
+    color: #000;
+}
+
+/* ANIMACIÓN DE ENTRADA */
+.fade-in {
+    animation: turnOnTV 0.6s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+@keyframes turnOnTV {
+    0% {
+        opacity: 0;
+        transform: scaleY(0.01) scaleX(0);
+    }
+    60% {
+        opacity: 1;
+        transform: scaleY(0.05) scaleX(1);
+    }
+    100% {
+        opacity: 1;
+        transform: scaleY(1) scaleX(1);
+    }
+}
+
+/* RESPONSIVE */
+@media (max-width: 800px) {
+    #menu-container {
+        flex-direction: column;
+        /* Reducimos el hueco entre logo y botones en pantallas chicas */
+        gap: 20px; 
+        padding: 10px;
+    }
+    
+    #game-logo {
+        /* ANTES: width: 80%; -> Muy grande */
+        /* AHORA: width: 50%; -> Más pequeño y controlado */
+        width: 50%; 
+        
+        /* Agregamos un límite máximo en píxeles para que no explote en tablets */
+        max-width: 250px; 
+        
+        margin-bottom: 10px; /* Un poco de aire extra antes de los botones */
+    }
+
+    #menu-buttons {
+        width: 90%; /* Los botones sí los dejamos anchos para que sean fáciles de tocar */
+        max-width: 350px;
+    }
+}
+
+/* AJUSTE EXTRA PARA CELULARES MUY PEQUEÑOS */
+@media (max-width: 480px) {
+    #game-logo {
+        /* En móviles muy angostos, lo dejamos un pelín más ancho para que se lea */
+        width: 60%; 
+        max-width: 180px; /* Pero limitamos su tamaño real */
+    }
+}

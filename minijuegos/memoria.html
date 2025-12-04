@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fragmentos de Memoria</title>
+    <link rel="stylesheet" href="../css/memoria.css">
+</head>
+<body>
+    <div class="scanline"></div>
+    <div class="terminal-container">
+        <div class="main-container">
+            <!-- Sección del Juego -->
+            <div class="game-section">
+                <h1>🎲 Juego de Memoria</h1>
+
+                <!-- Contexto narrativo que recibimos por postMessage -->
+                <div id="context-display">&gt; SISTEMA NERVIOSO: INESTABLE</div>
+
+                <div class="grid" id="grid"></div>
+            </div>
+
+            <!-- Sección de Estadísticas -->
+            <div class="stats-section">
+                <div class="stat-box">
+                    <div class="stat-title">Puntaje</div>
+                    <div id="score">0</div>
+                </div>
+
+                <div class="stat-box" id="timer-box">
+                    <div class="stat-title">Tiempo restante</div>
+                    <div class="stat-value"><span id="timer">40</span> segundos</div>
+                </div>
+
+                <div class="stat-box">
+                    <div class="stat-title">Movimientos</div>
+                    <div id="moves">0</div>
+                </div>
+
+                <button class="restart-btn" id="restart-btn" onclick="initGame()">Jugar de Nuevo 🔄</button>
+            </div>
+        </div>
+
+        <footer>Juego programado por 👉 Tiago</footer>
+
+        <!-- Cargar la lógica compartida -->
+        <script src="../js/memoria.js"></script>
+    </div>

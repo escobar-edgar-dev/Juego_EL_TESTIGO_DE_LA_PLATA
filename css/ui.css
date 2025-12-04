@@ -1,0 +1,330 @@
+/* ------------------------------
+   ui.css
+   Interfaz RETRO (Diálogos y Decisiones)
+------------------------------ */
+
+:root {
+    /* Reutilizamos las variables del menú para consistencia */
+    --retro-bg: #000000;
+    --retro-green: #44ff59;
+    --retro-white: #ffffff;
+    --retro-border: #ffffff;
+    --retro-shadow: rgba(0, 0, 0, 0.8);
+}
+
+/* --- CUADRO DE DIÁLOGO --- */
+#dialogue-box {
+    position: fixed; /* fijo respecto a la ventana para centrar de forma fiable */
+    bottom: 20px; /* Un poco separado del borde inferior */
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    right: auto !important; /* asegurar que no esté forzado a la derecha */
+    width: 80%; /* Centramos y reducimos un poco el ancho para mejor lectura */
+    min-height: 20vh;
+    padding: 20px 24px 36px 24px; /* espacio extra abajo para la flecha */
+    
+    /* Estilo Consola/RPG: Fondo sólido y bordes dobles */
+    background-color: var(--retro-bg);
+    border: 4px solid var(--retro-white);
+    /* Truco para borde doble (blanco fuera, negro dentro, blanco borde) */
+    box-shadow: 
+        inset 0 0 0 4px var(--retro-bg), 
+        inset 0 0 0 6px var(--retro-white),
+        0px 10px 0px rgba(0,0,0,0.5); 
+    
+    backdrop-filter: none; /* Eliminamos el blur moderno */
+    border-radius: 0px;    /* Bordes cuadrados obligatorios */
+    
+    color: var(--retro-white);
+    display: block; /* dejar el texto centrado internamente */
+    text-align: center;
+    z-index: 100;
+    max-width: 1100px; /* evitar que el cuadro sea demasiado ancho en pantallas grandes */
+    /* DEBUG: contorno temporal para verificar caja y sobreescribir reglas externas */
+    outline: 3px solid rgba(255,0,0,0.6);
+}
+
+/* TEXTO DEL DIÁLOGO */
+#dialogue-text {
+    display: block;
+    margin: 6px auto 0 auto;
+    max-width: 100%;
+    padding: 0 8px;
+    font-family: 'Press Start 2P', monospace; /* Fuente pixelada */
+    font-size: 0.95rem; /* Ajuste para legibilidad centrada */
+    line-height: 1.8;   /* Mayor espaciado para legibilidad retro */
+    color: var(--retro-white);
+    text-shadow: 2px 2px 0px #000; /* Sombra dura para contraste */
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin-top: 8px; /* Ajuste visual por el borde doble */
+    text-align: center;
+}
+
+/* FLECHA "SIGUIENTE" (Triángulo parpadeante) */
+#dialogue-next {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 10px;
+    width: 40px;
+    height: 40px;
+    display: block;
+    text-align: center;
+
+    color: var(--retro-green); /* Flecha verde neón */
+    font-size: 1.5rem;
+    cursor: pointer;
+    user-select: none;
+    
+    /* Animación de rebote pixelado centrada */
+    animation: bouncePixel 1s step-start infinite;
+    transition: none; /* Sin suavizado */
+}
+
+/* Animación personalizada para la flecha */
+@keyframes bouncePixel {
+    0%, 100% { transform: translateX(-50%) translateY(0); opacity: 1; }
+    50% { transform: translateX(-50%) translateY(4px); opacity: 0.5; }
+}
+
+/* Media query para pantallas pequeñas: reducir ancho y padding */
+@media (max-width: 640px) {
+    #dialogue-box {
+        width: 94%;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 12px 14px 40px 14px;
+        min-height: 18vh;
+    }
+    #dialogue-text { font-size: 0.85rem; }
+}
+
+#dialogue-next:hover {
+    color: #fff; /* Blanco al pasar el mouse */
+    transform: none; /* Evitamos el scale suave anterior */
+}
+
+/* --- CONTENEDOR DE OPCIONES --- */
+#choices {
+    position: fixed;
+    bottom: calc(20vh + 8vh); /* encima del diálogo, relativo a viewport */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 110;
+}
+
+/* --- BOTONES DE DECISIÓN --- */
+.choice-btn {
+    width: 100%;
+    padding: 16px 20px;
+
+    background: #000;
+    color: var(--retro-white);
+    border: 2px solid var(--retro-white);
+    border-radius: 0;
+
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.8rem;
+
+    /* Cambiado */
+    text-align: center; /* 🔥 CENTRAR TEXTO */
+    justify-content: center;
+
+    cursor: pointer;
+
+    box-shadow: 6px 6px 0px rgba(0,0,0,0.8);
+    transition: none;
+    position: relative;
+}
+
+/* -------------------------
+   Result / Ending Screen
+   ------------------------- */
+
+/* PANTALLA DE RESULTADO: pantalla negra retro a pantalla completa */
+#result-screen {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #000; /* fondo negro sólido para efecto retro */
+    z-index: 2000;
+}
+
+/* Tarjeta minimalista: borde grueso blanco, texto centrado y grande */
+#result-card {
+    width: min(900px, 94%);
+    background: transparent;
+    color: var(--retro-white);
+    border: 8px solid var(--retro-white);
+    padding: 36px 28px;
+    text-align: center;
+    box-shadow: 0 12px 0 rgba(0,0,0,0.6);
+}
+
+#result-card h2 {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 2.1rem; /* grande y centrado */
+    margin: 0 0 18px 0;
+    letter-spacing: 2px;
+}
+
+#result-card p {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+#result-actions { display:flex; gap:12px; justify-content:center; }
+#result-actions .menu-btn { padding:10px 14px; font-size:0.8rem; }
+
+/* Hover: INVERTIMOS COLORES PERO SIN MOVER TEXTO */
+.choice-btn:hover {
+    background: var(--retro-green);
+    color: #000;
+    border-color: var(--retro-green);
+    box-shadow: 6px 6px 0px var(--retro-white);
+
+    /* Importante: ya NO movemos padding */
+    padding-left: 20px;
+}
+
+/* Si quieres mantener el icono "▶", centrado a la izquierda sin empujar texto */
+.choice-btn:hover::before {
+    content: "▶";
+    position: absolute;
+    left: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.8rem;
+    color: #000;
+}
+
+/* -------------------------
+   Créditos Modal (Retro) - Mejora visual
+   ------------------------- */
+.credits-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(2,2,4,0.88);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    padding: 32px;
+    backdrop-filter: none;
+}
+.hidden { display: none !important; }
+
+.credits-frame {
+    width: min(1100px, 82%);
+    height: min(760px, 72%);
+    border: 6px solid #ffffff;
+    background: linear-gradient(180deg, #020202 0%, #070707 100%);
+    overflow: hidden;
+    box-shadow: 0 18px 0 rgba(0,0,0,0.6), 0 0 36px rgba(0,255,200,0.06);
+    position: relative;
+    perspective: 900px; /* para el efecto de crawl en 3D */
+}
+
+.credits-frame::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 2px solid rgba(255,255,255,0.04);
+    pointer-events: none;
+}
+.credits-frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 100% 4px; /* finas líneas tipo scanline */
+    mix-blend-mode: overlay;
+    opacity: 0.45;
+    pointer-events: none;
+}
+
+.credits-scroll {
+    position: absolute;
+    left: 50%;
+    width: 74%;
+    /* Empezar un poco más abajo (entra antes) */
+    transform: translateX(-50%) translateY(90%) rotateX(24deg);
+    transform-origin: 50% 100%;
+    font-family: 'Press Start 2P', monospace;
+    color: #e8fbff;
+    font-size: 15px;
+    line-height: 1.85;
+    text-align: center;
+    white-space: pre-line;
+    letter-spacing: 0.7px;
+    text-shadow: 0 2px 0 rgba(0,0,0,0.9), 0 0 8px rgba(0,180,140,0.06);
+    will-change: transform, opacity;
+}
+
+/* máscara suave en top/bottom para que el texto 'entre' y 'salga' gradualmente */
+.credits-frame .mask-top,
+.credits-frame .mask-bottom {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 14%;
+    pointer-events: none;
+}
+.credits-frame .mask-top { top: 0; background: linear-gradient(180deg, rgba(2,2,4,0.96), transparent); }
+.credits-frame .mask-bottom { bottom: 0; background: linear-gradient(0deg, rgba(2,2,4,0.96), transparent); }
+
+@keyframes crawl {
+    /* Entrada rápida: en los primeros ~7% (≈5s sobre 72s) el texto entra a pantalla */
+    0% {
+        transform: translateX(-50%) translateY(90%) rotateX(24deg) translateZ(0);
+        opacity: 1;
+    }
+    7% {
+        transform: translateX(-50%) translateY(20%) rotateX(24deg) translateZ(0);
+        opacity: 1;
+    }
+    /* Resto del recorrido más lento y sostenido */
+    85% {
+        transform: translateX(-50%) translateY(-200%) rotateX(24deg) translateZ(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(-50%) translateY(-240%) rotateX(24deg) translateZ(0);
+        opacity: 0;
+    }
+}
+
+.credits-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 8px 12px;
+    font-family: 'Press Start 2P', monospace;
+    border: 3px solid #ffffff;
+    background: rgba(0,0,0,0.6);
+    color: #e8fbff;
+    cursor: pointer;
+    z-index: 10001;
+    box-shadow: 0 6px 0 rgba(0,0,0,0.6);
+}
+
+/* animación de aparición del modal */
+.credits-modal.show { animation: fadeInModal 220ms ease-out both; }
+@keyframes fadeInModal { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* Responsive */
+@media (max-width: 900px) {
+    .credits-frame { width: 94%; height: 68%; }
+    .credits-scroll { font-size: 12px; width: 86%; }
+}
+

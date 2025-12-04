@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>El Testigo de Plata — Juego</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Estilos base -->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/ui.css">
+    <link rel="stylesheet" href="css/transitions.css">
+</head>
+
+<body>
+
+<div id="game-container">
+
+    <!-- Fondo dinámico (incluye personajes) -->
+    <img id="scene-img" src="" alt="escena">
+
+    <!-- HUD minimalista -->
+    <div id="hud">
+        <span class="hud-item">⚖️ Verdad: <span id="truth">0</span></span>
+        <span class="hud-item">💰 Propaganda: <span id="propaganda">0</span></span>
+    </div>
+
+    <!-- Cuadro de diálogo -->
+    <div id="dialogue-box">
+        <p id="dialogue-text"></p>
+        <div id="dialogue-next">▶</div>
+    </div>
+
+    <!-- Contenedor de decisiones -->
+    <div id="choices"></div>
+
+    <!-- Pantalla de resultado / final (oculta por defecto) -->
+    <div id="result-screen" style="display:none;">
+        <div id="result-card">
+            <h2 id="result-title"></h2>
+            <p id="result-message"></p>
+            <div id="result-actions">
+                <button id="result-restart" class="menu-btn">Reiniciar</button>
+                <button id="result-menu" class="menu-btn">Volver al Menú</button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Scripts del motor -->
+<script src="js/state.js"></script>
+<script src="js/dialogue.js"></script>
+<script src="js/choices.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/transitions.js"></script>
+<script src="js/tts.js"></script>
+<!-- Modal Créditos -->
+<div id="credits-modal" class="credits-modal hidden" aria-hidden="true">
+    <div class="credits-frame">
+        <div class="mask-top"></div>
+        <div class="credits-scroll" role="document">
+            <!-- Texto se genera desde JS -->
+        </div>
+        <div class="mask-bottom"></div>
+        <button id="close-credits" class="credits-close" aria-label="Cerrar créditos">CERRAR</button>
+    </div>
+</div>
+
+<script src="js/credits.js"></script>
+<script src="js/engine.js"></script>
+
+</body>
+</html>

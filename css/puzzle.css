@@ -1,0 +1,184 @@
+/* Importamos la fuente pixelada */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+* { 
+    box-sizing: border-box; 
+    margin: 0; 
+    padding: 0; 
+}
+
+body { 
+    /* Fondo Cyan original pero con un patrón de puntos retro */
+    background-color: #00FFFF; 
+    background-image: radial-gradient(#00cccc 15%, transparent 16%);
+    background-size: 20px 20px;
+    
+    font-family: 'Press Start 2P', cursive; /* Fuente Pixel */
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    justify-content: center; 
+    min-height: 100vh; 
+    overflow: hidden; 
+    color: #333;
+}
+
+.game-container { 
+    text-align: center; 
+    padding: 20px;
+}
+
+h1 { 
+    color: #ff0055; /* Cambio a un rosa rojizo para contraste retro */
+    margin-bottom: 30px; 
+    font-size: 24px; /* Ajuste de tamaño para fuente pixel */
+    line-height: 1.5;
+    text-shadow: 3px 3px 0px #fff, 6px 6px 0px #000; /* Sombra dura 3D */
+    text-transform: uppercase;
+}
+
+.board { 
+    display: grid; 
+    grid-template-columns: repeat(3, 100px); 
+    grid-template-rows: repeat(3, 100px); 
+    gap: 10px; 
+    background-color: #333; /* Fondo del tablero oscuro para resaltar fichas */
+    padding: 15px; 
+    border: 4px solid #000;
+    box-shadow: 8px 8px 0px rgba(0,0,0,0.2);
+    margin: 0 auto 30px auto;
+}
+
+.tile { 
+    width: 100px; 
+    height: 100px; 
+    background-color: #FCE94F; /* Tu amarillo original */
+    
+    /* Efecto botón "Chunky" retro */
+    border: 4px solid #000;
+    box-shadow: inset 4px 4px 0px #fff, inset -4px -4px 0px #bfaa22;
+    border-radius: 0; /* Cuadrado perfecto */
+    
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    font-size: 32px; 
+    color: #333; 
+    cursor: pointer; 
+    user-select: none; 
+    transition: transform 0.1s; 
+}
+
+/* Efecto al presionar la ficha */
+.tile:active { 
+    transform: translate(2px, 2px);
+    box-shadow: inset 2px 2px 0px #bfaa22, inset -2px -2px 0px #fff;
+}
+
+.tile.empty { 
+    background: #222; /* El hueco vacío se ve oscuro */
+    border: 2px dashed #555;
+    box-shadow: none; 
+    cursor: default; 
+}
+
+/* Controles (Botones y Stats) */
+.controls { 
+    background: #fff; 
+    padding: 20px; 
+    border: 4px solid #000;
+    box-shadow: 8px 8px 0px rgba(0,0,0,0.5);
+    display: flex; 
+    gap: 20px; 
+    align-items: center; 
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+button { 
+    padding: 15px 20px; 
+    font-family: 'Press Start 2P', cursive;
+    font-size: 10px; 
+    border: 4px solid #000;
+    background-color: #ff2a6d; /* Botón rosa neón */
+    color: white; 
+    cursor: pointer; 
+    text-transform: uppercase;
+    /* Sombra dura para botón */
+    box-shadow: 4px 4px 0px #000;
+    transition: all 0.1s;
+}
+
+button:hover { 
+    background-color: #ff5c8d; 
+    transform: translateY(-2px);
+}
+
+button:active { 
+    transform: translate(4px, 4px); 
+    box-shadow: none; 
+}
+
+.stats { 
+    font-size: 10px; 
+    color: #000;
+    background: #eee;
+    padding: 10px;
+    border: 2px solid #000;
+}
+
+.context-box { 
+    width: 320px; 
+    max-width: 80vw; 
+    margin: 0 auto 20px; 
+    font-family: 'Press Start 2P', monospace; 
+    font-size: 10px;
+    color: #000; 
+    background: rgba(255,255,255,0.5);
+    padding: 10px;
+    border: 2px solid #000;
+}
+
+/* Mensaje de Victoria estilo RPG antiguo */
+#win-message { 
+    position: fixed; 
+    top: 50%; 
+    left: 50%; 
+    transform: translate(-50%,-50%); 
+    background: #FCE94F; 
+    padding: 40px; 
+    border: 4px solid #000; 
+    box-shadow: 15px 15px 0px rgba(0,0,0,0.5); 
+    text-align: center; 
+    display: none; 
+    z-index: 100; 
+}
+
+#win-message h2 { 
+    color: #ff0055; 
+    margin-bottom: 20px; 
+    text-shadow: 2px 2px 0px #fff;
+    font-size: 18px;
+}
+
+/* Responsive para móviles */
+@media (max-width: 400px) { 
+    .board { 
+        grid-template-columns: repeat(3, 80px); 
+        grid-template-rows: repeat(3, 80px); 
+        padding: 10px;
+    } 
+    .tile { 
+        width: 80px; 
+        height: 80px; 
+        font-size: 24px; 
+    } 
+    .controls {
+        flex-direction: column;
+        width: 90%;
+    }
+}
+
+/* Keep older CRT styles for the alternate puzzle UI if present (non-conflicting) */
+:root{ --fondo: #0a0a0a; --primario: #44ff59; --error: #ff0055; --dim: rgba(68,255,89,0.06); }
+.puzzle-terminal{ display:none; }

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Instrumento de Percepción — SIMON</title>
+  <link rel="stylesheet" href="../css/simon.css">
+</head>
+<body>
+  <div class="scanline"></div>
+  <main class="simon-terminal">
+    <div class="console-box">
+      <div id="context-display" class="context">CARGANDO SENSOR...</div>
+
+      <!-- Tablero circular con 4 sensores (cuadrantes) -->
+      <div class="game-board" id="simon-grid" role="application" aria-label="Instrumento de percepción">
+        <button id="btn-0" class="btn green" data-index="0" aria-label="sensor 1"></button>
+        <button id="btn-1" class="btn red" data-index="1" aria-label="sensor 2"></button>
+        <button id="btn-2" class="btn yellow" data-index="2" aria-label="sensor 3"></button>
+        <button id="btn-3" class="btn blue" data-index="3" aria-label="sensor 4"></button>
+
+        <div class="center-panel">
+          <div class="level-display" id="level">1</div>
+          <div class="label">DIFICULTAD</div>
+          <button id="restart-btn" class="start-btn" style="display:none">REINICIAR</button>
+        </div>
+      </div>
+
+      <div class="status-bar">
+        <span>PATRÓN: <b id="current-step">0</b></span>
+        <span>FALLOS: <b id="fails">0</b></span>
+      </div>
+    </div>
+  </main>
+  <script src="../js/simon.js"></script>
+  </body>
+</html>
