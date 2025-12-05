@@ -202,7 +202,8 @@ window.scenes = {
         },
         {
             text: "Fuerzo una sonrisa. Algo me pesa dentro.",
-            next: "A2_02_COMPOSICION"
+            next: "A2_02_COMPOSICION",
+            effect: { v: 5 }
         }
     ]
 },
@@ -263,7 +264,8 @@ window.scenes = {
         },
         {
             text: "Evito su mirada. La culpa me sigue.",
-            next: "A2_04_PREPARAR_ENTRADA"
+            next: "A2_04_PREPARAR_ENTRADA",
+            effect: { v: 5 }
         }
     ]
 },
@@ -381,11 +383,13 @@ window.scenes = {
     choices: [
         {
             text: "Porque son parte de la historia.",
-            next: "B2_04_PREPARAR_ENTRADA"
+            next: "B2_04_PREPARAR_ENTRADA",
+            effect: { v: 8 }
         },
         {
             text: "Porque alguien debe verlos.",
-            next: "B2_04_PREPARAR_ENTRADA"
+            next: "B2_04_PREPARAR_ENTRADA",
+            effect: { v: 6 }
         }
     ]
 },
@@ -504,7 +508,8 @@ window.scenes = {
         },
         {
             text: "Sigo pintando sin explicaciones.",
-            next: "C2_04_PREPARAR_ENTRADA"
+            next: "C2_04_PREPARAR_ENTRADA",
+            effect: { v: 5 }
         }
     ]
 },
