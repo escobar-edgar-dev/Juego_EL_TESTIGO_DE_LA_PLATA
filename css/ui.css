@@ -10,6 +10,8 @@
     --retro-white: #ffffff;
     --retro-border: #ffffff;
     --retro-shadow: rgba(0, 0, 0, 0.8);
+    --retro-cyan: #00e1ff;
+    --retro-gray: #cfd3d6;
 }
 
 /* --- CUADRO DE DIÁLOGO --- */
@@ -42,6 +44,73 @@
     max-width: 1100px; /* evitar que el cuadro sea demasiado ancho en pantallas grandes */
     /* DEBUG: contorno temporal para verificar caja y sobreescribir reglas externas */
     outline: 3px solid rgba(255,0,0,0.6);
+}
+
+/* --- HUD (Puntajes Verdad / Propaganda) --- */
+#hud {
+    position: fixed;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 14px;
+    z-index: 120;
+}
+
+.hud-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.82rem;
+    color: var(--retro-white);
+    background: rgba(0,0,0,0.55);
+    border: 3px solid var(--retro-white);
+    box-shadow: 0 6px 0 rgba(0,0,0,0.7), inset 0 0 0 3px rgba(255,255,255,0.08);
+    border-radius: 10px;
+    text-shadow: 2px 2px 0 #000;
+}
+
+/* Acentos por tipo */
+.hud-item:first-child { /* Verdad */
+    border-color: var(--retro-white);
+    box-shadow: 0 6px 0 rgba(0,0,0,0.7), 0 0 12px rgba(0,225,255,0.12);
+}
+.hud-item:last-child { /* Propaganda */
+    border-color: var(--retro-white);
+    box-shadow: 0 6px 0 rgba(0,0,0,0.7), 0 0 12px rgba(255, 170, 0, 0.12);
+}
+
+#hud .hud-item span {
+    display: inline-block;
+    min-width: 1.1em;
+}
+
+/* Responsive HUD */
+@media (max-width: 900px) {
+    #hud {
+        top: 10px;
+        gap: 10px;
+    }
+    .hud-item {
+        padding: 7px 10px;
+        font-size: 0.75rem;
+        border-width: 3px;
+    }
+}
+
+@media (max-width: 480px) {
+    #hud {
+        top: 8px;
+        gap: 8px;
+    }
+    .hud-item {
+        padding: 6px 9px;
+        font-size: 0.68rem;
+        border-width: 2px;
+        border-radius: 8px;
+    }
 }
 
 /* TEXTO DEL DIÁLOGO */
